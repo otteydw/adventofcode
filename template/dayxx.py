@@ -39,4 +39,4 @@ if __name__ == "__main__":
         puzzle_input = load_input(path)
         solutions = solve(puzzle_input)
         for solution_number, solution in enumerate(solutions, start=1):
-            print(f"Solution {solution_number}: {str(solution)}")
+            print(f"Solution {solution_number}: {solution!r}")
