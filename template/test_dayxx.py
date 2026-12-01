@@ -2,7 +2,7 @@ import pathlib
 
 import pytest
 
-from . import dayXX as aoc
+from . import dayxx as aoc
 
 PUZZLE_DIR = pathlib.Path(__file__).parent
 
