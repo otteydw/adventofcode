@@ -1,0 +1,16 @@
+template_copy.sh
+  h_16148b258796cf 20,22-23
+template/test_dayxx.py
+  h_16148b258796cf 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "727916c9e7a89f242e856bd7741c91c16c8e3a2c",
+  "prompts": {},
+  "humans": {
+    "h_16148b258796cf": {
+      "author": "Daniel W. Ottey <dan@bluefrogs.us>"
+    }
+  }
+}
