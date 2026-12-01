@@ -23,9 +23,7 @@ def part1(data: list[str]) -> int:
 def part2(data: list[str]) -> int:
     things: list[int] = [int(thing) for thing in data]
     counts = Counter(things)
-    # print(counts)
     all_ids = [x for x, y in counts.most_common()]
-    # print(all_ids)
     return prod(all_ids[-3:])
 
 
