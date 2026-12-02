@@ -19,16 +19,41 @@ def example2():
     return aoc.parse(puzzle_input)
 
 
-@pytest.mark.skip(reason="Not implemented")
+# @pytest.mark.skip(reason="Not implemented")
 def test_parse_example1(example1):
     """Test that input is parsed properly."""
-    assert example1 == ...
+    assert example1 == "obbvb"
 
 
-@pytest.mark.skip(reason="Not implemented")
+# def test_is_after():
+#     assert aoc.is_after(0, "o")
+#     assert not aoc.is_after(0, 'r')
+
+
+def test_distance_between():
+    assert aoc.distance_between("r", "r") == 6
+    assert aoc.distance_between("g", "g") == 6
+    assert aoc.distance_between("v", "v") == 6
+
+    assert aoc.distance_between("r", "o") == 1
+    assert aoc.distance_between("o", "b") == 3
+
+    assert aoc.distance_between("b", "o") == 3
+    assert aoc.distance_between("g", "y") == 5
+
+    assert aoc.distance_between("v", "r") == 1
+
+
+# @pytest.mark.skip(reason="Not implemented")
 def test_part1_example1(example1):
     """Test part 1 on example input."""
-    assert aoc.part1(example1) == ...
+    assert aoc.part1(example1) == 16
+
+
+def test_part1_other_examples():
+    assert aoc.part1("roygbv") == 11
+    assert aoc.part1("vbgyor") == 30
+    assert aoc.part1("vvvvvv") == 35
 
 
 @pytest.mark.skip(reason="Not implemented")

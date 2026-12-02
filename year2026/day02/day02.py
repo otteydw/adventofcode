@@ -1,20 +1,73 @@
 import argparse
 import pathlib
 
+# from itertools import cycle
+
+REPEATING_PATTERN = "roygbv"
+REPEATING_PATTERN_SIZE = len(REPEATING_PATTERN)
+
 
 def load_input(path: pathlib.Path) -> str:
     return pathlib.Path(path).read_text().strip()
 
 
-def parse(puzzle_input: str) -> list[str]:
-    return [line for line in puzzle_input.splitlines()]
+# def parse(puzzle_input: str) -> list[str]:
+#     return [line for line in puzzle_input.splitlines()]
 
 
-def part1(data: list[str]) -> int:  # type: ignore[empty-body]
-    pass
+def parse(puzzle_input: str) -> str:
+    return puzzle_input.splitlines()[0]
 
 
-def part2(data: list[str]) -> int:  # type: ignore[empty-body]
+# def is_after(current_position: int, check_letter: str) -> bool:
+#     """ Return true if the letter we want exists after our current position in the repeating pattern """
+#     return check_letter in REPEATING_PATTERN[current_position+1:]
+
+
+def distance_between(a: str, b: str) -> int:
+    a_pos = REPEATING_PATTERN.index(a)
+    b_pos = REPEATING_PATTERN.index(b)
+
+    if a_pos == b_pos:
+        distance = REPEATING_PATTERN_SIZE
+    elif a_pos < b_pos:
+        distance = b_pos - a_pos
+    elif b == "r":
+        distance = REPEATING_PATTERN_SIZE - a_pos
+    else:
+        # distance = distance_between(a, "v") + 1 + distance_between("r", b)
+        distance = REPEATING_PATTERN_SIZE - a_pos + distance_between("r", b)
+
+    # if a_pos < b_pos:
+    #     distance = b_pos - a_pos
+    # # elif: a_pos == b_pos:
+    # #     distance = REPEATING_PATTERN_SIZE
+    # else:
+    #     distance = REPEATING_PATTERN_SIZE - 1 - a_pos
+
+    print(f"Distance between {a} and {b} == {distance}")
+    return distance
+
+
+# def part1(data: list[str]) -> int:  # type: ignore[empty-body]
+def part1(data: str) -> int:
+    total_distance = 0
+    # current_pattern_position=0
+    current_letter = "r"
+    for instruction in data:
+        total_distance += distance_between(current_letter, instruction)
+        current_letter = instruction
+    return total_distance
+
+    # def part1(data: str) -> int:
+    #     total_distance = 0
+    #     my_cycle = cycle(REPEATING_PATTERN)
+    #     for instruction in cycle(REPEATING_PATTERN):
+
+    return total_distance
+
+
+def part2(data: str) -> int:  # type: ignore[empty-body]
     pass
 
 
