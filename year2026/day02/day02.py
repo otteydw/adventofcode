@@ -35,35 +35,17 @@ def distance_between(a: str, b: str) -> int:
     elif b == "r":
         distance = REPEATING_PATTERN_SIZE - a_pos
     else:
-        # distance = distance_between(a, "v") + 1 + distance_between("r", b)
         distance = REPEATING_PATTERN_SIZE - a_pos + distance_between("r", b)
 
-    # if a_pos < b_pos:
-    #     distance = b_pos - a_pos
-    # # elif: a_pos == b_pos:
-    # #     distance = REPEATING_PATTERN_SIZE
-    # else:
-    #     distance = REPEATING_PATTERN_SIZE - 1 - a_pos
-
-    print(f"Distance between {a} and {b} == {distance}")
     return distance
 
 
-# def part1(data: list[str]) -> int:  # type: ignore[empty-body]
 def part1(data: str) -> int:
     total_distance = 0
-    # current_pattern_position=0
     current_letter = "r"
     for instruction in data:
         total_distance += distance_between(current_letter, instruction)
         current_letter = instruction
-    return total_distance
-
-    # def part1(data: str) -> int:
-    #     total_distance = 0
-    #     my_cycle = cycle(REPEATING_PATTERN)
-    #     for instruction in cycle(REPEATING_PATTERN):
-
     return total_distance
 
 
