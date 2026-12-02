@@ -5,6 +5,7 @@ from collections import Counter
 # from itertools import cycle
 
 REPEATING_PATTERN = "roygbv"
+FIRST_LETTER = REPEATING_PATTERN[0]
 REPEATING_PATTERN_SIZE = len(REPEATING_PATTERN)
 
 
@@ -33,17 +34,17 @@ def distance_between(a: str, b: str) -> int:
         distance = REPEATING_PATTERN_SIZE
     elif a_pos < b_pos:
         distance = b_pos - a_pos
-    elif b == "r":
+    elif b == FIRST_LETTER:
         distance = REPEATING_PATTERN_SIZE - a_pos
     else:
-        distance = REPEATING_PATTERN_SIZE - a_pos + distance_between("r", b)
+        distance = REPEATING_PATTERN_SIZE - a_pos + distance_between(FIRST_LETTER, b)
 
     return distance
 
 
 def part1(data: str) -> int:
     total_distance = 0
-    current_letter = "r"
+    current_letter = FIRST_LETTER
     for instruction in data:
         total_distance += distance_between(current_letter, instruction)
         current_letter = instruction
@@ -61,7 +62,7 @@ def part2(data: str) -> int:
     #     else:
     #         total_distance += REPEATING_PATTERN_SIZE * (count - 1) + distance_between(previous_letter, letter)
     #         previous_letter = letter
-    pattern_by_distance = REPEATING_PATTERN[0] + REPEATING_PATTERN[:0:-1]
+    pattern_by_distance = FIRST_LETTER + REPEATING_PATTERN[:0:-1]
     # print(pattern_by_distance)
     new_data = ""
     for letter in pattern_by_distance:
