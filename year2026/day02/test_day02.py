@@ -56,13 +56,13 @@ def test_part1_other_examples():
     assert aoc.part1("vvvvvv") == 35
 
 
-@pytest.mark.skip(reason="Not implemented")
-def test_part2_example1(example1):
-    """Test part 2 on example input."""
-    assert aoc.part2(example1) == ...
-
-
-@pytest.mark.skip(reason="Not implemented")
+# @pytest.mark.skip(reason="Not implemented")
 def test_part2_example2(example2):
     """Test part 2 on example input."""
-    assert aoc.part2(example2) == ...
+    assert aoc.part2(example2) == 32
+
+
+def test_part2_other_examples():
+    assert aoc.part2("vrvbvg") == 33
+    assert aoc.part2("groovyyoyo") == 55
+    assert aoc.part2("roygbvroygbvroygbv") == 103

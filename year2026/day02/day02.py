@@ -1,5 +1,6 @@
 import argparse
 import pathlib
+from collections import Counter
 
 # from itertools import cycle
 
@@ -49,14 +50,30 @@ def part1(data: str) -> int:
     return total_distance
 
 
-def part2(data: str) -> int:  # type: ignore[empty-body]
-    pass
+def part2(data: str) -> int:
+    counts = Counter(data)
+    # print(counts)
+    # total_distance = 0
+    # previous_letter = 'r'
+    # for letter, count in counts.items():
+    #     if letter == 'r':
+    #         total_distance += REPEATING_PATTERN_SIZE * (count - 1)
+    #     else:
+    #         total_distance += REPEATING_PATTERN_SIZE * (count - 1) + distance_between(previous_letter, letter)
+    #         previous_letter = letter
+    pattern_by_distance = REPEATING_PATTERN[0] + REPEATING_PATTERN[:0:-1]
+    # print(pattern_by_distance)
+    new_data = ""
+    for letter in pattern_by_distance:
+        new_data += letter * counts[letter]
+    # print(f"new data = {new_data}")
+    return part1(new_data)
 
 
 def solve(puzzle_input: str) -> tuple[int | None, int | None]:
     """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
-    solve1 = True
+    solve1 = False
     solve2 = True
     solution1 = part1(data) if solve1 else None
     solution2 = part2(data) if solve2 else None
