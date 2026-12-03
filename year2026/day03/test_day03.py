@@ -39,6 +39,15 @@ def example():
     ("example_id", "expected"),
     [
         ("1a", 1),
+        ("1b", 1),
+        ("1c", 1),
+        ("1d", 1),
+        ("2a", 2),
+        ("2b", 2),
+        ("2c", 2),
+        ("2d", 2),
+        ("5", 5),
+        ("30", 30),
     ],
 )
 def test_parse_example1(example, example_id, expected):
