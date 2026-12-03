@@ -50,9 +50,9 @@ def example():
         ("30", 30),
     ],
 )
-def test_parse_example1(example, example_id, expected):
+def test_part1_example1(example, example_id, expected):
     """Test that input is parsed properly."""
-    assert example(example_id) == expected
+    assert aoc.part1(example(example_id)) == expected
 
 
 # @pytest.mark.skip(reason="Not implemented")
