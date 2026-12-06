@@ -17,22 +17,22 @@ def is_tree(character: str) -> bool:
     return character == "#"
 
 
+def find_all_trees(data: list[str]) -> set[tuple[int, int]]:
+    all_trees: set[tuple[int, int]] = set()
+    for row_number, column in enumerate(data):
+        for column_number, char in enumerate(column):
+            if is_tree(char):
+                all_trees.add((row_number, column_number))
+    return all_trees
+
+
 def find_squares(data: list[str], start_row: int, start_column: int) -> int:
+    """Return count of squares where its sides are parallel to the grid"""
     height = len(data)
-    # width = len(data[0])
     squares = 0
     candidate_columns = [
         index for index, character in enumerate(data[start_row]) if index > start_column and is_tree(character)
     ]
-    # print(candidate_columns)
-    # for row_number in range(start_row+1, height):
-    #     if is_tree(data[row_number][start_column]):
-    #         for column_number in candidate_columns:
-    #             squares += 1 if is_tree(data[row_number][column_number]) else 0
-
-    # candidate_side_lengths = [candidate_column - start_column for candidate_column in candidate_columns]
-    # # print(candidate_widths)
-    # for candidate_side_length in candidate_side_lengths:
 
     for candidate_column in candidate_columns:
         candidate_side_length = candidate_column - start_column
@@ -46,70 +46,19 @@ def find_squares(data: list[str], start_row: int, start_column: int) -> int:
     return squares
 
 
-def find_all_trees(data: list[str]) -> set[tuple[int, int]]:
-    all_trees: set[tuple[int, int]] = set()
-    for row_number, column in enumerate(data):
-        for column_number, char in enumerate(column):
-            if is_tree(char):
-                all_trees.add((row_number, column_number))
-    return all_trees
-
-
-# def manhattan_distance(coordinateA, coordinateB):
-#     # Calculates the manhattan distance between two coordinates
-#     # Copied from 2019 Day 3
-#     return abs(coordinateA[0] - coordinateB[0]) + abs(coordinateA[1] - coordinateB[1])
-
-
-# def manhattan_distance_between_trees(data):
-#     distances = {}
-#     trees = find_all_trees(data)
-
-#     for treeA, treeB in combinations(trees, 2):
-#         for tree in [treeA, treeB]:
-#             if tree not in distances:
-#                 distances[tree] = {}
-#         this_distance = manhattan_distance(treeA, treeB)
-#         distances[treeA][treeB] = this_distance
-#         distances[treeB][treeA] = this_distance
-#     return distances
-
-
-# def manhattan_distance_between_treesB(data):
-#     distances = {}
-#     trees = find_all_trees(data)
-
-#     for treeA, treeB in combinations(trees, 2):
-
-#         this_distance = manhattan_distance(treeA, treeB)
-
-#         for tree in [treeA, treeB]:
-#             if tree not in distances:
-#                 distances[tree] = {}
-#             if this_distance not in distances[tree]:
-#                 distances[tree][this_distance] = set()
-
-#         distances[treeA][this_distance].add(treeB)
-#         distances[treeB][this_distance].add(treeA)
-
-#     return distances
-
-
 @cache
 def linear_distance(point1: tuple[int, int], point2: tuple[int, int]) -> float:
-    # ((6, 2), (0, 4))
-    # print(f"{point1=}, {point2=}")
+    """find the distance between two points using Pythagorean theorem"""
     r1, c1 = point1
     r2, c2 = point2
     a = abs(r2 - r1)
     b = abs(c2 - c1)
     c = sqrt(a**2 + b**2)
-    # c = sqrt(float(a**2 + b**2))
-    # breakpoint()
     return c
 
 
-def linear_distance_between_treesB(data: list[str]) -> dict[tuple[int, int], dict[float, set[tuple[int, int]]]]:
+def linear_distances_between_trees(data: list[str]) -> dict[tuple[int, int], dict[float, set[tuple[int, int]]]]:
+    """Create a dictionary containing each tree where its values are dictionaries containing its distances from other trees and the set of trees at that distance"""
     distances: dict[tuple[int, int], dict[float, set[tuple[int, int]]]] = {}
     trees = find_all_trees(data)
 
@@ -129,73 +78,26 @@ def linear_distance_between_treesB(data: list[str]) -> dict[tuple[int, int], dic
 
 
 def part1(data: list[str]) -> int:
+    """Counting the 'normal' squares"""
     squares = 0
     height = len(data)
     width = len(data[0])
     print(f"{height=}, {width=}")
     for row_number in range(height):
-        # print(data[row_number])
         for column_number in range(width):
             if is_tree(data[row_number][column_number]):
                 squares += find_squares(data, row_number, column_number)
     return squares
 
 
-# def print_square(data, sqaure):
-#     height = len(data)
-#     width = len(data[0])
-#     for rownum in range(height):
-#         for colnum in range(width):
-#             if (rownum, colnum) in sqaure:
-#                 char = "*"
-#             else:
-#                 char = "."
-#             print(char, end="")
-#         print()
-#     print()
-
-
-# def print_all_squares(data, squares):
-#     print()
-#     pprint(squares)
-#     print()
-#     for square in squares:
-#         pprint(square)
-#         print_square(data, square)
-#     print()
-
-
-# def slope(point1, point2):
-#     r1, c1 = point1
-#     r2, c2 = point2
-
-#     s = (r2 - r1) / (c2 - c1)
-#     return s
-
-
-# def find_mids(points):
-#     mids = set()
-#     for pointA, pointB in combinations(points, 2):
-#         r1, c1 = pointA
-#         r2, c2 = pointB
-#         mid_row = (r2 + r1) / 2
-#         mid_col = (c2 + c1) / 2
-#         mid = (mid_row, mid_col)
-#         mids.add(mid)
-#     return mids
-
-
-# def print_grid(data):
-#     for line in data:
-#         for char in line:
-#             print(char, end="")
-#         print()
-
-
 def part2(data: list[str]) -> int:
-    # print_grid(data)
+    """Counting all squares (including diagonals)
+
+    My algorithm is to iterate through every tree as the first corner of a square.  It would need to have at least 2 trees that are equal distances from it, and then those two trees would each need to have 2 trees that are the same distance from them. It found, one of those trees was the first tree and the other could be a fourth point in a square.  Not all such occurrences are actually squares, so lastly we check that the distance between any two of the four points is either a side length or the length of a line going from one corner of the square to an opposite corner across the middle.
+
+    """
     all_squares = set()
-    all_distances = linear_distance_between_treesB(data)
+    all_distances = linear_distances_between_trees(data)
 
     for treeA, distances in all_distances.items():
         for length, target_trees in distances.items():
