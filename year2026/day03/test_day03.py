@@ -16,25 +16,6 @@ def example():
     return _example
 
 
-# @pytest.fixture
-# def example1():
-#     puzzle_input = aoc.load_input(PUZZLE_DIR / "example1.txt")
-#     return aoc.parse(puzzle_input)
-
-
-# @pytest.fixture
-# def example2():
-#     puzzle_input = aoc.load_input(PUZZLE_DIR / "example2.txt")
-#     return aoc.parse(puzzle_input)
-
-
-# @pytest.mark.skip(reason="Not implemented")
-# def test_parse_example(example):
-#     """Test that input is parsed properly."""
-#     assert example("1a") == 1
-
-
-# @pytest.mark.skip(reason="Not implemented")
 @pytest.mark.parametrize(
     ("example_id", "expected"),
     [
@@ -65,36 +46,6 @@ def test_part1_example1(example, example_id, expected):
 def test_find_all_trees(example, example_id, expected):
     """Test that input is parsed properly."""
     assert aoc.find_all_trees(example(example_id)) == expected
-
-
-# @pytest.mark.parametrize(
-#     ("coordinateA", "coordinateB", "expected"),
-#     [
-#         ((0, 0), (0, 4), 4),
-#         ((0, 0), (4, 4), 8),
-#     ],
-# )
-# def test_manhattan_distance(coordinateA, coordinateB, expected):
-#     """Test that input is parsed properly."""
-#     assert aoc.manhattan_distance(coordinateA, coordinateB) == expected
-
-
-# @pytest.mark.skip(reason="Not implemented")
-# def test_part1_example1(example1):
-#     """Test part 1 on example input."""
-#     assert aoc.part1(example1) == ...
-
-
-# @pytest.mark.skip(reason="Not implemented")
-# def test_part2_example1(example1):
-#     """Test part 2 on example input."""
-#     assert aoc.part2(example1) == ...
-
-
-# @pytest.mark.skip(reason="Not implemented")
-# def test_part2_example2(example2):
-#     """Test part 2 on example input."""
-#     assert aoc.part2(example2) == ...
 
 
 @pytest.mark.parametrize(

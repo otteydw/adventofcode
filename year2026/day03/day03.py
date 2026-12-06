@@ -93,7 +93,10 @@ def part1(data: list[str]) -> int:
 def part2(data: list[str]) -> int:
     """Counting all squares (including diagonals)
 
-    My algorithm is to iterate through every tree as the first corner of a square.  It would need to have at least 2 trees that are equal distances from it, and then those two trees would each need to have 2 trees that are the same distance from them. It found, one of those trees was the first tree and the other could be a fourth point in a square.  Not all such occurrences are actually squares, so lastly we check that the distance between any two of the four points is either a side length or the length of a line going from one corner of the square to an opposite corner across the middle.
+    My algorithm is to iterate through every tree as the first corner of a square.  It would need to have at least 2 trees that are equal distances from it,
+    and then those two trees would each need to have 2 trees that are the same distance from them. It found, one of those trees was the first tree and the other
+    could be a fourth point in a square.  Not all such occurrences are actually squares, so lastly we check that the distance between any two of the four points
+    is either a side length or the length of a line going from one corner of the square to an opposite corner across the middle.
 
     """
     all_squares = set()
