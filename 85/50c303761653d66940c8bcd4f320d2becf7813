@@ -1,0 +1,30 @@
+year2026/day03/examplep2-1a.txt
+  h_16148b258796cf 1-5
+year2026/day03/examplep2-1c.txt
+  h_16148b258796cf 1-5
+year2026/day03/examplep2-6b.txt
+  h_16148b258796cf 1-7
+year2026/day03/examplep2-1b.txt
+  h_16148b258796cf 1-5
+year2026/day03/examplep2-6a.txt
+  h_16148b258796cf 1-7
+year2026/day03/examplep2-1d.txt
+  h_16148b258796cf 1-7
+year2026/day03/examplep2-196.txt
+  h_16148b258796cf 1-7
+year2026/day03/examplep2-5.txt
+  h_16148b258796cf 1-5
+year2026/day03/examplep2-0a.txt
+  h_16148b258796cf 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "8550c303761653d66940c8bcd4f320d2becf7813",
+  "prompts": {},
+  "humans": {
+    "h_16148b258796cf": {
+      "author": "Daniel W. Ottey <dan@bluefrogs.us>"
+    }
+  }
+}
