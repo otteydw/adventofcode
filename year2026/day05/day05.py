@@ -19,7 +19,17 @@ def parse(puzzle_input: str) -> list[str]:
 
 class Microwave:
     def __init__(self, initial_display: str = "0") -> None:
-        self.display: str = initial_display
+        self._display: str = initial_display
+
+    @property
+    def display(self) -> str:
+        return self._display
+
+    @display.setter
+    def display(self, value: str) -> None:
+        MAX_DIGITS = 4
+        if len(value) <= MAX_DIGITS:
+            self._display = value
 
     # def display_as_string(self):
     #     return ("").join(self.display)
@@ -105,8 +115,23 @@ def part1(data: list[str]) -> int:
     return sum([int(value) for value in all_reached_values])
 
 
-def part2(data: list[str]) -> int:  # type: ignore[empty-body]
-    pass
+def part2(data: list[str]) -> int:
+    seen_values = set("0")
+    new_values = set("0")
+    seen_new_value = True
+    while seen_new_value:
+        previous_new_values = new_values
+        new_values = set()
+        for value in previous_new_values:
+            for button in data:
+                m = Microwave(value)
+                m.press(button)
+                if m.display not in seen_values:
+                    seen_values.add(m.display)
+                    new_values.add(m.display)
+        seen_new_value = len(new_values) > 0
+
+    return sum([int(value) for value in seen_values])
 
 
 def solve(puzzle_input: str) -> tuple[int | None, int | None]:

@@ -13,12 +13,6 @@ def example1():
     return aoc.parse(puzzle_input)
 
 
-@pytest.fixture
-def example2():
-    puzzle_input = aoc.load_input(PUZZLE_DIR / "example2.txt")
-    return aoc.parse(puzzle_input)
-
-
 @pytest.mark.parametrize(
     ("button", "initial_display", "expected"),
     [
@@ -34,6 +28,8 @@ def example2():
         ("/7", "16", "2"),
         ("*11", "0", "0"),
         ("*11", "123", "1353"),
+        ("*2", "4096", "8192"),
+        ("*2", "8192", "8192"),
     ],
 )
 def test_buttons(button, initial_display, expected):
@@ -42,25 +38,11 @@ def test_buttons(button, initial_display, expected):
     assert m.display == expected
 
 
-@pytest.mark.skip(reason="Not implemented")
-def test_parse_example1(example1):
-    """Test that input is parsed properly."""
-    assert example1 == ...
-
-
-# @pytest.mark.skip(reason="Not implemented")
 def test_part1_example1(example1):
     """Test part 1 on example input."""
     assert aoc.part1(example1) == 4268
 
 
-@pytest.mark.skip(reason="Not implemented")
 def test_part2_example1(example1):
     """Test part 2 on example input."""
-    assert aoc.part2(example1) == ...
-
-
-@pytest.mark.skip(reason="Not implemented")
-def test_part2_example2(example2):
-    """Test part 2 on example input."""
-    assert aoc.part2(example2) == ...
+    assert aoc.part2(example1) == 35332647
