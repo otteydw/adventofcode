@@ -9,7 +9,6 @@ def load_input(path: pathlib.Path) -> str:
 
 
 def parse(puzzle_input: str) -> list[str]:
-    # line0 = [line for line in puzzle_input.splitlines()][0]
     line0 = next(iter(puzzle_input.splitlines()))
     line0 = line0.replace("[", "")
     line0 = line0.replace("]", "")
@@ -31,18 +30,11 @@ class Microwave:
         if len(value) <= MAX_DIGITS:
             self._display = value
 
-    # def display_as_string(self):
-    #     return ("").join(self.display)
-
     def display_as_int(self) -> int:
         return int(self.display)
 
     def __repr__(self) -> str:
         return self.display
-
-    # def show_display(self):
-    #     s = ("").join(self.display)
-    #     print(s)
 
     def backspace(self) -> None:
         if len(self.display) == 1:
@@ -60,10 +52,8 @@ class Microwave:
         new_display = ""
         for char in self.display:
             if char == a:
-                # new_display.append(b)
                 new_display += b
             else:
-                # new_display.append(char)
                 new_display += char
         self.display = new_display
 
@@ -99,9 +89,6 @@ class Microwave:
 
 
 def part1(data: list[str]) -> int:
-    # print(data)
-    # micro = Microwave()
-    # print(micro)
     all_reached_values = set("0")
     button_presses = 3
     all_buttons = data * button_presses
@@ -110,8 +97,6 @@ def part1(data: list[str]) -> int:
         for button in three_buttons:
             m.press(button)
             all_reached_values.add(m.display)
-    #     print(f"{three_buttons=}, {m.display=}")
-    # print(all_reached_values)
     return sum([int(value) for value in all_reached_values])
 
 
