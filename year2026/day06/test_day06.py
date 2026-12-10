@@ -31,10 +31,10 @@ def test_part1_example1(example1):
     assert aoc.part1(example1) == 6
 
 
-@pytest.mark.skip(reason="Not implemented")
+# @pytest.mark.skip(reason="Not implemented")
 def test_part2_example1(example1):
     """Test part 2 on example input."""
-    assert aoc.part2(example1) == ...
+    assert aoc.part2(example1, first_three_coordinates=[(11, 20), (10, 22), (12, 20)], light_id=7) == "12,22"
 
 
 @pytest.mark.skip(reason="Not implemented")
