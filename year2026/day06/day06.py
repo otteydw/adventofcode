@@ -50,26 +50,6 @@ def find_borders(lights: dict[int, list[int]]) -> list[int]:
     return corners
 
 
-# def shortest_path(data, current: int, target: int, seen: list[int]|None = None):
-#     print(f"{current=},{target=}, {seen=}")
-#     input("stop")
-#     if seen == None:
-#         seen = []
-
-#     seen.append(current)
-
-#     if current == target:
-#         return seen
-
-#     futures = data[current]
-
-#     for future in futures:
-#         if future not in seen:
-#             shortest = shortest_path(data, future, target, seen)
-#             if shortest:
-#                 return shortest
-
-
 # Hacky "Any" type annotation
 def shortest_path(data: dict[int, list[int]], start: int, goal: int) -> list[Any]:
     frontier: Queue[int | None] = Queue()
@@ -85,8 +65,6 @@ def shortest_path(data: dict[int, list[int]], start: int, goal: int) -> list[Any
             if next not in came_from:
                 frontier.put(next)
                 came_from[next] = current
-
-    # print(came_from)
 
     current = goal
     path: list[int | None] = []
@@ -104,7 +82,6 @@ def index_of_middle_of_list(lst: Any) -> int:
 
 
 def part1(data: dict[int, list[int]]) -> int:
-    # print(data)
 
     borders = find_borders(data)
     border_data = {}
@@ -115,18 +92,12 @@ def part1(data: dict[int, list[int]]) -> int:
         border_targets = [target for target in targets if target in borders]
         border_data[light] = border_targets
 
-    # print(f"{border_data=}")
-
     corners = find_corners(data)
-
-    # print(f"{corners=}")
 
     paths = []
     for start, goal in combinations(corners, 2):
-        # print(f"From {start} to {goal}")
         paths.append(shortest_path(border_data, start, goal))
     border_paths = sorted(paths, key=len)[:4]
-    # print(f"{border_paths=}")
 
     square_sideA = border_paths[0]
     square_sideB = None
@@ -136,16 +107,12 @@ def part1(data: dict[int, list[int]]) -> int:
             break
 
     assert square_sideB is not None
-    # print(f"{square_sideA=}")
-    # print(f"{square_sideB=}")
 
     mid_element_index = index_of_middle_of_list(square_sideA)
-    # print(f"{mid_element_index=}")
     midA = square_sideA[mid_element_index]
     midB = square_sideB[mid_element_index]
 
     middle_line = shortest_path(data, midA, midB)
-    # print(f"{middle_line=}")
     middle_of_square_value = middle_line[mid_element_index]
 
     assert middle_of_square_value is not None
@@ -165,8 +132,6 @@ def produce_square(data: dict[int, list[int]], top_row: list[int]) -> Square:
         row = []
         for column_value in previous_row:
             possible_targets = [target for target in data[column_value] if target not in points_already_in_square]
-            # print(f"{points_already_in_square=}")
-            # print(f"Possible targets for {previous_row=} at {column_value=}: {possible_targets=}")
             assert len(possible_targets) <= 1
             if len(possible_targets) == 0:
                 continue
@@ -179,11 +144,6 @@ def produce_square(data: dict[int, list[int]], top_row: list[int]) -> Square:
             new_row_added_to_square = False
         previous_row = row
     return square
-
-
-def print_square(square: Square) -> None:
-    for row in square:
-        print(row)
 
 
 def coordinate_of_value(square: Square, value: int) -> Coordinate:
@@ -199,11 +159,8 @@ def square_aligns(
 ) -> tuple[bool, Coordinate | None]:
     target1, target2, target3 = first_three_targets[0], first_three_targets[1], first_three_targets[2]
     my1 = coordinate_of_value(square, 1)
-    # print(f"{my1=}")
-    # print(f"{target1=}")
     offset1_row = target1[0] - my1[0]
     offset1_col = target1[1] - my1[1]
-    # print(f"{offset1_row=}, {offset1_col=}")
 
     my2 = coordinate_of_value(square, 2)
     goal2_row = my2[0] + offset1_row
@@ -227,7 +184,6 @@ def square_aligns(
 def part2(
     data: dict[int, list[int]], first_three_coordinates: list[Coordinate] = P2_TARGETS, light_id: int = 2026
 ) -> str:
-    # print(data)
 
     borders = find_borders(data)
     border_data = {}
@@ -238,21 +194,12 @@ def part2(
         border_targets = [target for target in targets if target in borders]
         border_data[light] = border_targets
 
-    # print(f"{border_data=}")
-
     corners = find_corners(data)
-
-    # print(f"{corners=}")
 
     paths = []
     for start, goal in combinations(corners, 2):
-        # print(f"From {start} to {goal}")
         paths.append(shortest_path(border_data, start, goal))
     border_paths = sorted(paths, key=len)[:4]
-    # print(f"{border_paths=}")
-
-    # top = border_paths[0]
-    # print(f"{top=}")
 
     squares = []
     for border_path in border_paths:
@@ -262,26 +209,14 @@ def part2(
         squares.append(square)
 
     for num, square in enumerate(squares, start=1):
-        # print(f"Square {num}")
-        # print_square(square)
 
-        # if square_aligns(square, target1=(11, 20), target2=(10, 22), target3=(12, 20)):
         aligns, coord = square_aligns(square, first_three_coordinates, target_id=light_id)
         if aligns:
-            # print("ALIGNS!")
-            # coord = coordinate_of_value(square, light_id)
             assert coord is not None
             coord_str = f"{coord[0]},{coord[1]}"
             return coord_str
-        # print()
 
-    # for target in [1, 2, 3]:
-    #     coordinate = coordinate_of_value(squares[0], target)
-    #     print(f"{coordinate=}")
-
-    # square_aligns(squares[0], target1=(11, 20), target2=(10, 22), target3=(12, 20))
-    # sys.exit()
-    raise RuntimeError("Should not get here!")
+    raise RuntimeError("No solution was found!")
 
 
 def solve(puzzle_input: str) -> tuple[int | None, str | None]:
