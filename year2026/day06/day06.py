@@ -103,7 +103,7 @@ def part1(data: dict[int, list[int]]) -> int:
 
     borders = find_borders(data)
     border_data = {}
-    # border_data = {key: value for key, value in data.items() if key in borders}
+
     for light, targets in data.items():
         if light not in borders:
             continue
@@ -111,28 +111,11 @@ def part1(data: dict[int, list[int]]) -> int:
         border_data[light] = border_targets
 
     print(f"{border_data=}")
-    # sys.exit()
+
     corners = find_corners(data)
-    # print(f"{borders=}")
+
     print(f"{corners=}")
-    # sys.exit()
-    # frontier: Queue[int] = Queue()
-    # START = corners[0]
-    # # GOAL = corners[1]
 
-    # frontier.put(START)
-    # came_from: dict[int, int|None] = {}
-    # came_from[START] = None
-
-    # while not frontier.empty():
-    #     current = frontier.get()
-    #     for next in data[current]:
-    #         if next not in came_from:
-    #             frontier.put(next)
-    #             came_from[next] = current
-
-    # print(came_from)
-    # sys.exit()
     paths = []
     for start, goal in combinations(corners, 2):
         print(f"From {start} to {goal}")
@@ -150,7 +133,7 @@ def part1(data: dict[int, list[int]]) -> int:
     assert square_sideB is not None
     print(f"{square_sideA=}")
     print(f"{square_sideB=}")
-    # side_length = len(square_sideA)
+
     mid_element_index = index_of_middle_of_list(square_sideA)
     print(f"{mid_element_index=}")
     midA = square_sideA[mid_element_index]
