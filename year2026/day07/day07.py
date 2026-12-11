@@ -2,7 +2,7 @@ import argparse
 import pathlib
 from pprint import pprint
 
-from sympy import Eq, Symbol
+from sympy import Eq, Expr, Symbol
 from sympy import solve as sp_solve
 from sympy.parsing.sympy_parser import parse_expr
 
@@ -56,7 +56,7 @@ def parse_instruction(instruction: str) -> list[str]:
     return equation_strings
 
 
-def part1(data: list[str]) -> str:
+def get_equations(data: list[str]) -> list[Expr]:
     equation_strings = []
     for instruction in data:
         print(instruction)
@@ -75,6 +75,11 @@ def part1(data: list[str]) -> str:
 
     print()
     pprint(equations)
+    return equations
+
+
+def part1(data: list[str]) -> str:
+    equations = get_equations(data)
 
     print()
     shovel_x = Symbol("SHOVEL_X")
