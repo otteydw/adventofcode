@@ -1,6 +1,5 @@
 import argparse
 import pathlib
-from pprint import pprint
 
 from sympy import Eq, Expr, Symbol
 from sympy import solve as sp_solve
@@ -56,19 +55,20 @@ def get_equations(data: list[str]) -> list[Expr]:
     equations = []
 
     for instruction in data:
-        print(instruction)
+        # print(instruction)
         for equation_string in parse_instruction(instruction):
             lhs_str, rhs_str = equation_string.split("=")
             lhs = parse_expr(lhs_str)
             rhs = parse_expr(rhs_str)
             equation = Eq(lhs, rhs)
             equations.append(equation)
-    print()
-    pprint(equations)
+    # print()
+    # pprint(equations)
     return equations
 
 
 def part1(equations: list[Expr], target: str = "SHOVEL") -> str:
+    print(f"Finding target {target}...")
     goal_x_str = f"{target}_X"
     goal_y_str = f"{target}_Y"
     goal_x = Symbol(goal_x_str)
