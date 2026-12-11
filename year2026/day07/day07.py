@@ -49,10 +49,6 @@ def parse_instruction(instruction: str) -> list[str]:
         )
     else:
         raise RuntimeError("We didn't parse an instruction!")
-
-    # elif "between" in instruction_right:
-    #     _, coordinates = instruction_right.split("is at ")
-
     return equation_strings
 
 
@@ -79,17 +75,6 @@ def get_equations(data: list[str]) -> list[Expr]:
 
 
 def part1(equations: list[Expr], target: str = "SHOVEL") -> str:
-    # equations = get_equations(data)
-
-    # print()
-    # shovel_x = Symbol("SHOVEL_X")
-    # shovel_y = Symbol("SHOVEL_Y")
-    # solutions = sp_solve(equations)
-
-    # shovel_x_int = solutions[shovel_x]
-    # shovel_y_int = solutions[shovel_y]
-    # answer = f"{shovel_x_int},{shovel_y_int}"
-    # return answer
     goal_x_str = f"{target}_X"
     goal_y_str = f"{target}_Y"
     goal_x = Symbol(goal_x_str)
@@ -99,24 +84,8 @@ def part1(equations: list[Expr], target: str = "SHOVEL") -> str:
     goal_x_int = solutions[goal_x]
     goal_y_int = solutions[goal_y]
     answer = f"{goal_x_int},{goal_y_int}"
+    print(f"Target {target} found at {answer}.")
     return answer
-
-
-# def part2(equations: list[Expr], target: str) -> str:
-#     # equations = get_equations(data)
-
-#     # print()
-#     # goal_x = Symbol("X_X")
-#     # goal_y = Symbol("X_Y")
-#     # solutions = sp_solve(equations)
-
-#     # goal_x_int = solutions[goal_x]
-#     # goal_y_int = solutions[goal_y]
-#     # answer = f"{goal_x_int},{goal_y_int}"
-#     # return answer
-#     return part1(equations)
-
-# def equation_solver(equations: list[Expr], target: str) -> str:
 
 
 def solve(puzzle_input: str) -> tuple[str | None, str | None]:
