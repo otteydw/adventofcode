@@ -28,7 +28,8 @@ def example1():
 # @pytest.mark.skip(reason="Not implemented")
 def test_part1_example1(example1):
     """Test part 1 on example input."""
-    assert aoc.part1(example1) == "10185,13797"
+    equations = aoc.get_equations(example1)
+    assert aoc.part1(equations) == "10185,13797"
 
 
 @pytest.mark.skip(reason="Not implemented")

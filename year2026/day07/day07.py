@@ -78,27 +78,22 @@ def get_equations(data: list[str]) -> list[Expr]:
     return equations
 
 
-def part1(data: list[str]) -> str:
-    equations = get_equations(data)
+def part1(equations: list[Expr], target: str = "SHOVEL") -> str:
+    # equations = get_equations(data)
 
-    print()
-    shovel_x = Symbol("SHOVEL_X")
-    shovel_y = Symbol("SHOVEL_Y")
-    solutions = sp_solve(equations)
-    # solutions = sp_solve(equations, [shovel_x, shovel_y])
+    # print()
+    # shovel_x = Symbol("SHOVEL_X")
+    # shovel_y = Symbol("SHOVEL_Y")
+    # solutions = sp_solve(equations)
 
-    shovel_x_int = solutions[shovel_x]
-    shovel_y_int = solutions[shovel_y]
-    answer = f"{shovel_x_int},{shovel_y_int}"
-    return answer
-
-
-def part2(data: list[str]) -> str:
-    equations = get_equations(data)
-
-    print()
-    goal_x = Symbol("X_X")
-    goal_y = Symbol("X_Y")
+    # shovel_x_int = solutions[shovel_x]
+    # shovel_y_int = solutions[shovel_y]
+    # answer = f"{shovel_x_int},{shovel_y_int}"
+    # return answer
+    goal_x_str = f"{target}_X"
+    goal_y_str = f"{target}_Y"
+    goal_x = Symbol(goal_x_str)
+    goal_y = Symbol(goal_y_str)
     solutions = sp_solve(equations)
 
     goal_x_int = solutions[goal_x]
@@ -107,13 +102,31 @@ def part2(data: list[str]) -> str:
     return answer
 
 
+# def part2(equations: list[Expr], target: str) -> str:
+#     # equations = get_equations(data)
+
+#     # print()
+#     # goal_x = Symbol("X_X")
+#     # goal_y = Symbol("X_Y")
+#     # solutions = sp_solve(equations)
+
+#     # goal_x_int = solutions[goal_x]
+#     # goal_y_int = solutions[goal_y]
+#     # answer = f"{goal_x_int},{goal_y_int}"
+#     # return answer
+#     return part1(equations)
+
+# def equation_solver(equations: list[Expr], target: str) -> str:
+
+
 def solve(puzzle_input: str) -> tuple[str | None, str | None]:
     """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
-    solve1 = False
+    solve1 = True
     solve2 = True
-    solution1 = part1(data) if solve1 else None
-    solution2 = part2(data) if solve2 else None
+    equations = get_equations(data)
+    solution1 = part1(equations) if solve1 else None
+    solution2 = part1(equations, target="X") if solve2 else None
 
     return solution1, solution2
 
