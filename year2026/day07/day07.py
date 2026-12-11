@@ -53,22 +53,16 @@ def parse_instruction(instruction: str) -> list[str]:
 
 
 def get_equations(data: list[str]) -> list[Expr]:
-    equation_strings = []
+    equations = []
+
     for instruction in data:
         print(instruction)
-        equation_strings.extend(parse_instruction(instruction))
-
-    print()
-    pprint(equation_strings)
-
-    equations = []
-    for equation_string in equation_strings:
-        lhs_str, rhs_str = equation_string.split("=")
-        lhs = parse_expr(lhs_str)
-        rhs = parse_expr(rhs_str)
-        equation = Eq(lhs, rhs)
-        equations.append(equation)
-
+        for equation_string in parse_instruction(instruction):
+            lhs_str, rhs_str = equation_string.split("=")
+            lhs = parse_expr(lhs_str)
+            rhs = parse_expr(rhs_str)
+            equation = Eq(lhs, rhs)
+            equations.append(equation)
     print()
     pprint(equations)
     return equations
