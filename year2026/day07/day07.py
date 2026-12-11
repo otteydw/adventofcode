@@ -93,14 +93,24 @@ def part1(data: list[str]) -> str:
     return answer
 
 
-def part2(data: list[str]) -> int:  # type: ignore[empty-body]
-    pass
+def part2(data: list[str]) -> str:
+    equations = get_equations(data)
+
+    print()
+    goal_x = Symbol("X_X")
+    goal_y = Symbol("X_Y")
+    solutions = sp_solve(equations)
+
+    goal_x_int = solutions[goal_x]
+    goal_y_int = solutions[goal_y]
+    answer = f"{goal_x_int},{goal_y_int}"
+    return answer
 
 
-def solve(puzzle_input: str) -> tuple[str | None, int | None]:
+def solve(puzzle_input: str) -> tuple[str | None, str | None]:
     """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
-    solve1 = True
+    solve1 = False
     solve2 = True
     solution1 = part1(data) if solve1 else None
     solution2 = part2(data) if solve2 else None
