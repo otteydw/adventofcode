@@ -1,0 +1,17 @@
+year2026/day07/test_day07.py
+  h_16148b258796cf 31-32
+year2026/day07/day07.py
+  h_16148b258796cf 81-96,105-106,108-111,113-119,125,127-129
+  h_16148b258796cf 99-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "55e7785b5e491d9668fee28d3f620c38c5c6ae4c",
+  "prompts": {},
+  "humans": {
+    "h_16148b258796cf": {
+      "author": "Daniel W. Ottey <dan@bluefrogs.us>"
+    }
+  }
+}
