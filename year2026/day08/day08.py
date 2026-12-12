@@ -1,24 +1,68 @@
 import argparse
 import pathlib
+from typing import TypedDict
+
+
+class Data(TypedDict):
+    seed: str
+    password_start: int
+    password_length: int
 
 
 def load_input(path: pathlib.Path) -> str:
     return pathlib.Path(path).read_text().strip()
 
 
-def parse(puzzle_input: str) -> list[str]:
-    return [line for line in puzzle_input.splitlines()]
+def parse(puzzle_input: str) -> Data:
+    lines = [line for line in puzzle_input.splitlines()]
+    # data: dict[str, str|int] = {}
+    # data["seed"] = lines[0].split(": ")[1]
+    # data["password_start"] = lines[1].split(": ")[1]
+    # data["password_length"] = lines[2].split(": ")[1]
+
+    data: Data = {
+        "seed": lines[0].split(": ")[1],
+        "password_start": int(lines[1].split(": ")[1]),
+        "password_length": int(lines[2].split(": ")[1]),
+    }
+
+    return data
 
 
-def part1(data: list[str]) -> int:  # type: ignore[empty-body]
+def extract_password(s: str, start: int, length: int) -> str:
+    start_index = start - 1
+    end_index = start + length - 1
+    return s[start_index:end_index]
+
+
+def part1(data: Data) -> str:
+    s = data["seed"]
+    password_start = data["password_start"]
+    password_length = data["password_length"]
+
+    s_min_length = password_start + password_length - 1
+
+    step = 1
+
+    while len(s) < s_min_length:
+        print(f"{step=}")
+        print(f"{s=}")
+        n_chars_start = step - 1
+        n_chars_end = step + step
+        n_chars = s[n_chars_start : n_chars_end - 1]
+        print(f"{n_chars=}")
+        s += n_chars[::-1]
+        print()
+        step += 1
+
+    return extract_password(s, password_start, password_length)
+
+
+def part2(data: Data) -> int:  # type: ignore[empty-body]
     pass
 
 
-def part2(data: list[str]) -> int:  # type: ignore[empty-body]
-    pass
-
-
-def solve(puzzle_input: str) -> tuple[int | None, int | None]:
+def solve(puzzle_input: str) -> tuple[str | None, int | None]:
     """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solve1 = True
@@ -39,4 +83,4 @@ if __name__ == "__main__":
         puzzle_input = load_input(path)
         solutions = solve(puzzle_input)
         for solution_number, solution in enumerate(solutions, start=1):
-            print(f"Solution {solution_number}: {solution!r}")
+            print(f"Solution {solution_number}: {solution}")
