@@ -35,7 +35,7 @@ def extract_password(s: str, start: int, length: int) -> str:
     return s[start_index:end_index]
 
 
-def part1(data: Data) -> str:
+def part1a(data: Data) -> str:
     s = data["seed"]
     password_start = data["password_start"]
     password_length = data["password_length"]
@@ -46,27 +46,55 @@ def part1(data: Data) -> str:
 
     while len(s) < s_min_length:
         print(f"{step=}")
-        print(f"{s=}")
+        # print(f"{s=}")
+        print(f"{len(s)=}")
         n_chars_start = step - 1
         n_chars_end = step + step
         n_chars = s[n_chars_start : n_chars_end - 1]
         print(f"{n_chars=}")
         s += n_chars[::-1]
-        print()
+        # print()
         step += 1
 
     return extract_password(s, password_start, password_length)
 
 
-def part2(data: Data) -> int:  # type: ignore[empty-body]
-    pass
+def part1(data: Data) -> str:
+    s = data["seed"]
+    password_start = data["password_start"]
+    password_length = data["password_length"]
+
+    s_min_length = password_start + password_length - 1
+
+    step = 1
+    fake_password_length = len(s)
+    while fake_password_length < s_min_length:
+        # while step < 5:
+        print(f"{step=}")
+        fake_password_length_percentage = 100 * fake_password_length / s_min_length
+        print(f"{fake_password_length=} ({fake_password_length_percentage:.0f}%)")
+        print(f"{s=}")
+        print(f"{len(s)=}")
+        n_chars = s[:step]
+        # print(f"{n_chars=}")
+        s = s[1:] + n_chars[::-1]
+        print()
+        step += 1
+        fake_password_length = len(s) + step
+
+    return extract_password(s, password_start - step + 1, password_length)
 
 
-def solve(puzzle_input: str) -> tuple[str | None, int | None]:
+def part2(data: Data) -> str:
+    data["password_start"] = data["password_start"] + 100000000000000
+    return part1(data)
+
+
+def solve(puzzle_input: str) -> tuple[str | None, str | None]:
     """Solve the puzzle for the given input."""
     data = parse(puzzle_input)
     solve1 = True
-    solve2 = True
+    solve2 = False
     solution1 = part1(data) if solve1 else None
     solution2 = part2(data) if solve2 else None
 
